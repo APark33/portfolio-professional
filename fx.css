@@ -1,0 +1,64 @@
+/* Professional edition — the same portfolio, presented plainly.
+   Clean white ground, one restrained navy accent, no decorations.
+   This sheet loads last and calmly overrides the playful one. */
+
+:root, :root[data-theme="dark"] {
+  --paper: #fbfbfc; --sheet: #ffffff; --ink: #1c2430; --graphite: #5a6572;
+  --rule: #e2e6ea; --dykem: #163550; --dykem-soft: #e8eef4; --well: #f2f5f7;
+}
+
+body { background: #fbfbfc; background-image: none; }
+body::after { display: none; }
+
+/* Decorations from the playful edition stay off */
+.marquee, .marquee-wrap, .bb-led, .cursor-ring, .theme { display: none !important; }
+
+/* Type: one sans family, tidy weights, no highlight swipes */
+.hero h1, .section > h2, .giant, .bar-name {
+  font-family: "Archivo", system-ui, sans-serif !important;
+  font-style: normal !important; font-weight: 700; letter-spacing: -0.02em;
+}
+.hero h1 { background: none; color: var(--ink); -webkit-text-fill-color: currentColor; animation: none; }
+.kicker { color: var(--dykem); font-family: "Archivo", system-ui, sans-serif; font-style: normal; font-weight: 600; }
+.section > h2 { color: var(--ink); }
+.section > h2::before {
+  font-family: "Archivo", system-ui, sans-serif; font-style: normal; font-weight: 600;
+  font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--graphite);
+}
+#projects-h::before, #programs-h::before, #awards-h::before, #about-h::before, #contact-h::before { color: var(--graphite); }
+.section > h2::after { background: var(--dykem); width: 44px; height: 3px; }
+#projects-h::after, #programs-h::after, #awards-h::after, #about-h::after, #contact-h::after { background: var(--dykem); }
+
+/* Tiles: plain cards, hairline borders, no colour tops, quiet badges */
+.tile {
+  border: 1px solid var(--rule); border-radius: 12px; background: var(--sheet);
+  box-shadow: 0 1px 2px rgb(22 53 80 / 0.05);
+}
+#projects .tile, #programs .tile { border-top: 1px solid var(--rule); }
+.tile:hover { transform: none; box-shadow: 0 6px 18px rgb(22 53 80 / 0.10); }
+.tile::before {
+  font-family: "Archivo", system-ui, sans-serif; font-style: normal; font-weight: 600;
+  background: var(--dykem-soft); color: var(--dykem); border: 1px solid var(--rule);
+}
+#projects .tile::before, #programs .tile::before { background: var(--dykem-soft); color: var(--dykem); border-color: var(--rule); }
+.tile-img img, .tile-img video { transition: none; }
+.tile:hover .tile-img img, .tile:hover .tile-img video { transform: none; }
+
+/* The "Now building" line: a quiet navy-tinted note, not a banner */
+.now-line { background: var(--dykem-soft) !important; color: var(--ink) !important; border: 1px solid var(--rule) !important; }
+.now-line .dot { background: var(--dykem) !important; box-shadow: none !important; }
+
+/* Descriptions stay black, as set on the main site */
+.notes p, .notes li, .lead, .tile p, .contact-note, .skills dd,
+.stage-cap, .sc-photo figcaption, .about-photo figcaption, .lidar figcaption { color: #1f1b22 !important; }
+
+/* Footer: her name at a normal size, in ink */
+.giant { font-size: clamp(1.6rem, 3.5vw, 2.4rem); color: var(--ink); white-space: normal; }
+
+::selection { background: var(--dykem-soft); color: var(--ink); }
+.lidar-bed { background: #bcd7db !important; }
+#lidar-canvas { filter: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-reveal { opacity: 1; transform: none; transition: none; }
+}
